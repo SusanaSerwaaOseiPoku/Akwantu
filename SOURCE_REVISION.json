@@ -1,0 +1,26 @@
+{
+  "prepared_date": "2026-11-19",
+  "timezone": "America/New_York",
+  "project_id": "appgprj_6af27b17bb3c81919d9a0363a82c30d2",
+  "site_url": "https://akwantu-accra-prototype.boiledpeanuts.chatgpt.site",
+  "saved_version_id": "appgprj_6af27b17bb3c81919d9a0363a82c30d2~appgver_e0a19b769e4c8191ac715b5f0ad5fb59",
+  "version_number": 1,
+  "source_commit": "6c854d93b63789a0390daf4835ea679cdeb3de57",
+  "commit_date": "2026-11-09T21:12:42-05:00",
+  "origin_evidence": "Sites list_site_versions returned this source commit; local HEAD matches exactly; every tracked file copied byte-for-byte from git show and matches working copy after CRLF normalization; deployment archive HTML is byte-identical.",
+  "app_sha256": "3be7efd6b195c4e4192443693066a8f8958e233fd7fa1356a56c09f927a897ea",
+  "original_files": [
+    ".gitignore",
+    ".openai/hosting.json",
+    "README.md",
+    "check-script.cjs",
+    "dist/index.html",
+    "verify.cjs"
+  ],
+  "application_changes_for_handoff": false,
+  "external_assets": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "images.unsplash.com"
+  ]
+}

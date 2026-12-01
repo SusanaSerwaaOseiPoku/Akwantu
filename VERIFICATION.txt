@@ -1,0 +1,57 @@
+Verification date: 2026-11-19 America/New_York
+Node v22.17.0; Python 3.13.5
+Working directory: extracted package source/
+
+$ node verify.cjs
+exit_code=0
+PASS All views render without errors
+PASS Accommodation filters and nearest-first sorting
+PASS Manual location works without a catalogue event
+PASS Date validation rejects invalid stay and multi-day dates
+PASS Transport filters by actual sample capacity and supported service
+PASS Booking requires demo account and policy acceptance
+PASS Failure scenario creates no booking: unavailable
+PASS Failure scenario creates no booking: payment-failed
+PASS Failure scenario creates no booking: network
+PASS Confirmed stay has correct quote and double-click guard
+PASS Transport can be booked independently; provider confirmation is separate
+PASS Provider rejection enters refund pending without false confirmation
+PASS Same-day cancellation is blocked
+PASS Itinerary entries are distinct from bookings and profile text is escaped
+PASS Saved items and local persistence work
+PASS Support case creates notification without external messaging
+16 checks passed. No browser rendering assertions are made by this test.
+
+$ node --check check-script.cjs
+exit_code=0
+
+$ node - (retained tests plus two additional stay/transport sign-in/resume assertions)
+exit_code=0
+PASS All views render without errors
+PASS Accommodation filters and nearest-first sorting
+PASS Manual location works without a catalogue event
+PASS Date validation rejects invalid stay and multi-day dates
+PASS Transport filters by actual sample capacity and supported service
+PASS Booking requires demo account and policy acceptance
+PASS Failure scenario creates no booking: unavailable
+PASS Failure scenario creates no booking: payment-failed
+PASS Failure scenario creates no booking: network
+PASS Confirmed stay has correct quote and double-click guard
+PASS Transport can be booked independently; provider confirmation is separate
+PASS Provider rejection enters refund pending without false confirmation
+PASS Same-day cancellation is blocked
+PASS Itinerary entries are distinct from bookings and profile text is escaped
+PASS Saved items and local persistence work
+PASS Support case creates notification without external messaging
+16 checks passed. No browser rendering assertions are made by this test.
+PASS anonymous-to-demo-sign-in resumes unchanged item/dates/search/amount: s1
+PASS anonymous-to-demo-sign-in resumes unchanged item/dates/search/amount: t1
+
+PASS retained syntax snapshot matches executable inline script; no emoji pictographs found in source Unicode scan.
+
+PASS local static HTTP smoke: GET / -> 200; response bytes match packaged dist/index.html. Server stopped.
+
+PASS secret/credential scan: no matches for private keys, common provider tokens, AWS access keys or quoted credential assignments; all source and DOCX XML/relationships reviewed. No .env, credentials, Git metadata, runtime/browser state, dependencies or cache directories packaged.
+
+Build: not applicable. Original is buildless static HTML/CSS/JS with no package manifest, lockfile or compiler.
+Not verified: browser rendering/layout, responsive/accessibility acceptance, external font/photo availability, real auth/payment/provider integrations, production security. DOCX text and all three embedded reference images inspected; full document pagination was not rendered.

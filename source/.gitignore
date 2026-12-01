@@ -1,0 +1,6 @@
+node_modules/
+.sites-local/
+handoff-cover.png
+qa-*.png
+qa-*.json
+*.tar.gz
