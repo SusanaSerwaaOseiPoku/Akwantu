@@ -75,7 +75,7 @@ export async function checkAccount(req, res) {
     exists: Boolean(user),
     isEmail,
     email: user ? user.email : isEmail ? raw.toLowerCase() : '',
-    firstName: user ? user.name.split(' ')[0] : '',
+    firstName: user ? String(user.name || '').split(' ')[0] : '',
     authProvider: user ? user.authProvider : null,
   });
 }

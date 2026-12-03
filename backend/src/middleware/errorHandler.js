@@ -30,10 +30,19 @@ export function errorHandler(err, _req, res, _next) {
   }
 
   const status = err.status || err.statusCode || 500;
-  const message =
-    status >= 500 && process.env.NODE_ENV === 'production'
-      ? 'Internal Server Error'
-      : err.message || 'Internal Server Error';
+  if (status >= 500) {
+    console.error('[AKWANTU Error]', {
+      status,
+      name: err.name,
+      code: err.code,
+      message: err.message,
+    });
+  }
+
+  const exposeMessage = Boolean(err.expose) || status < 500 || process.env.NODE_ENV !== 'production';
+  const message = exposeMessage
+    ? err.message || 'Internal Server Error'
+    : 'Internal Server Error';
 
   return res.status(status).json({
     error: err.name || 'Error',

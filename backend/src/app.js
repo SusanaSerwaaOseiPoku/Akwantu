@@ -5,7 +5,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import { env } from './config/env.js';
-import { getDbStatus } from './config/db.js';
+import { connectDB, getDbStatus, isDbConfigured } from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
 import eventRoutes from './routes/eventRoutes.js';
 import stayRoutes from './routes/stayRoutes.js';
@@ -45,16 +45,37 @@ export function createApp() {
     });
   });
 
-  app.get('/api/health', (_req, res) => {
+  app.get('/api/health', async (_req, res) => {
+    if (getDbStatus() !== 'connected' && isDbConfigured()) {
+      try {
+        await connectDB();
+      } catch (err) {
+        console.error('[AKWANTU health DB connect error]', err.message);
+      }
+    }
     const database = getDbStatus();
     res.json({
       status: database === 'connected' ? 'ok' : 'degraded',
       service: 'akwantu-backend',
       environment: env.nodeEnv,
+      dbConfigured: isDbConfigured(),
       database,
-      googleEnabled: Boolean(env.googleClientId),
+      googleEnabled: Boolean((process.env.GOOGLE_CLIENT_ID || env.googleClientId || '').trim()),
       timestamp: new Date().toISOString(),
     });
+  });
+
+  // Ensure MongoDB is connected before database-backed API routes run (required for serverless platforms like Vercel)
+  app.use('/api', async (req, _res, next) => {
+    if (req.method === 'GET' && req.path === '/auth/config') {
+      return next();
+    }
+    try {
+      await connectDB();
+      return next();
+    } catch (err) {
+      return next(err);
+    }
   });
 
   app.use('/api/auth', authRoutes);
