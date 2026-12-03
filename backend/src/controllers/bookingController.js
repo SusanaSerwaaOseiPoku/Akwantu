@@ -372,7 +372,7 @@ export async function updateDriverAssignment(req, res) {
   booking.driverAssignment = assigned
     ? {
         assigned: true,
-        driverName: String(req.body?.driverName || 'Demo Driver').trim(),
+        driverName: String(req.body?.driverName || 'AKWANTU Driver').trim(),
         vehicleModel: booking.listingSnapshot.model || '',
         vehicleColour: booking.listingSnapshot.colour || '',
         registration: booking.listingSnapshot.registration || '',

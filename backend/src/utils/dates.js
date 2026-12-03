@@ -2,7 +2,7 @@ export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 export const TIME_RE = /^\d{2}:\d{2}$/;
 
 export const DEMO_POLICY =
-  'Demonstration policy: same-day cancellation is unavailable. Earlier requests and any refund require provider review. The exact cutoff, fees and refund timing are unconfirmed for launch. Modification requests require provider approval.';
+  'Cancellation policy: same-day cancellation is unavailable. Earlier requests and any refund require provider review. Modification requests require provider approval.';
 
 export function accraToday() {
   return new Intl.DateTimeFormat('en-CA', {

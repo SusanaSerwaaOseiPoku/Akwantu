@@ -22,6 +22,7 @@ const frontendDistDir = path.resolve(__dirname, '../../source/dist');
 
 export function createApp() {
   const app = express();
+  app.set('trust proxy', 1);
 
   app.use(
     helmet({

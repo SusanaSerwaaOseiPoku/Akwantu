@@ -7,8 +7,9 @@ let server;
 async function start() {
   try {
     await connectDB();
-    server = app.listen(env.port, '127.0.0.1', () => {
-      console.log(`AKWANTU backend listening on http://127.0.0.1:${env.port} (${env.nodeEnv})`);
+    const host = process.env.HOST || '0.0.0.0';
+    server = app.listen(env.port, host, () => {
+      console.log(`AKWANTU backend listening on http://${host}:${env.port} (${env.nodeEnv})`);
     });
   } catch (err) {
     console.error('Failed to start AKWANTU backend:', err.message);
