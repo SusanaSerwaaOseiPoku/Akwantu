@@ -1,0 +1,37 @@
+{
+  "name": "akwantu-backend",
+  "version": "1.0.0",
+  "description": "Backend API for the AKWANTU Accra Travel & Booking Platform",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/data/seed.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "akwantu",
+    "accra",
+    "travel",
+    "booking",
+    "express",
+    "api"
+  ],
+  "author": "Serwaa Osei-Poku",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.1",
+    "morgan": "^1.12.1"
+  }
+}

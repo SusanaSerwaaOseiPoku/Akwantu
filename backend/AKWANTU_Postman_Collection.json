@@ -1,0 +1,329 @@
+{
+  "info": {
+    "name": "AKWANTU Backend API",
+    "description": "Complete Postman collection for AKWANTU Express + MongoDB Atlas backend. Run Register or Login first — your JWT token is automatically saved into {{token}} for all protected requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:4000" },
+    { "key": "token", "value": "" },
+    { "key": "bookingId", "value": "" },
+    { "key": "itineraryId", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "01. Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Auth",
+      "item": [
+        {
+          "name": "Register (Auto-saves token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.token) pm.collectionVariables.set('token', data.token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Serwaa Traveller\",\n  \"email\": \"serwaa@example.com\",\n  \"password\": \"Password123\",\n  \"phone\": \"+233200000001\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Login (Auto-saves token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.token) pm.collectionVariables.set('token', data.token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"serwaa@example.com\",\n  \"password\": \"Password123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        },
+        {
+          "name": "Update Profile & Trip Dates",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Serwaa Osei-Poku\",\n  \"tripDates\": {\n    \"arrival\": \"2026-12-18\",\n    \"departure\": \"2026-12-23\"\n  }\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Events",
+      "item": [
+        {
+          "name": "List All Events",
+          "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/api/events" }
+        },
+        {
+          "name": "Filter Events (Query + Category)",
+          "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/api/events?query=Osu&category=Food+%26+lifestyle" }
+        },
+        {
+          "name": "Get Single Event by Slug",
+          "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/api/events/e1" }
+        }
+      ]
+    },
+    {
+      "name": "04. Stays",
+      "item": [
+        {
+          "name": "List All Stays",
+          "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/api/stays" }
+        },
+        {
+          "name": "Filter & Sort Stays",
+          "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/api/stays?guests=2&maxPrice=1200&sort=price" }
+        },
+        {
+          "name": "Get Single Stay by Slug",
+          "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/api/stays/s1" }
+        }
+      ]
+    },
+    {
+      "name": "05. Vehicles",
+      "item": [
+        {
+          "name": "List All Vehicles",
+          "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/api/vehicles" }
+        },
+        {
+          "name": "Filter Vehicles (4x4)",
+          "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/api/vehicles?category=4x4" }
+        },
+        {
+          "name": "Filter Vehicles (Capacity + Service)",
+          "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/api/vehicles?passengers=7&service=Airport+transfer" }
+        }
+      ]
+    },
+    {
+      "name": "06. Bookings (Auth Required)",
+      "item": [
+        {
+          "name": "Create Stay Booking",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.booking && data.booking._id) pm.collectionVariables.set('bookingId', data.booking._id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"stay\",\n  \"listingId\": \"s1\",\n  \"paymentMethod\": \"MoMo\",\n  \"policyAccepted\": true,\n  \"scenario\": \"success\",\n  \"searchDetails\": {\n    \"location\": \"Cantonments\",\n    \"checkin\": \"2026-12-18\",\n    \"checkout\": \"2026-12-23\",\n    \"guests\": 2\n  }\n}"
+            },
+            "url": "{{baseUrl}}/api/bookings"
+          }
+        },
+        {
+          "name": "Create Independent Transport Booking",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"transport\",\n  \"listingId\": \"t4\",\n  \"paymentMethod\": \"Card\",\n  \"policyAccepted\": true,\n  \"scenario\": \"success\",\n  \"searchDetails\": {\n    \"pickup\": \"Kotoka International Airport\",\n    \"destination\": \"Cantonments\",\n    \"date\": \"2026-12-18\",\n    \"time\": \"14:00\",\n    \"passengers\": 3,\n    \"service\": \"Airport transfer\"\n  }\n}"
+            },
+            "url": "{{baseUrl}}/api/bookings"
+          }
+        },
+        {
+          "name": "List My Bookings & Totals",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/bookings" }
+        },
+        {
+          "name": "Request Modification",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"message\": \"Requesting late check-in around 18:00.\"\n}" },
+            "url": "{{baseUrl}}/api/bookings/{{bookingId}}/modify"
+          }
+        },
+        {
+          "name": "Request Cancellation",
+          "request": { "method": "PATCH", "url": "{{baseUrl}}/api/bookings/{{bookingId}}/cancel" }
+        },
+        {
+          "name": "Update Booking Status (Approve Cancel / Refund)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"action\": \"approve_cancellation\"\n}" },
+            "url": "{{baseUrl}}/api/bookings/{{bookingId}}/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07. Itinerary (Auth Required)",
+      "item": [
+        {
+          "name": "Add Personal Activity",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.item && data.item._id) pm.collectionVariables.set('itineraryId', data.item._id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Dinner at Buka Restaurant\",\n  \"date\": \"2026-12-19\",\n  \"time\": \"19:30\",\n  \"location\": \"Osu, Accra\",\n  \"note\": \"Personal plan with friends\",\n  \"status\": \"draft\"\n}"
+            },
+            "url": "{{baseUrl}}/api/itinerary"
+          }
+        },
+        {
+          "name": "List My Itinerary",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/itinerary" }
+        },
+        {
+          "name": "Save All Drafts",
+          "request": { "method": "PATCH", "url": "{{baseUrl}}/api/itinerary/save-all" }
+        },
+        {
+          "name": "Edit Activity",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"time\": \"20:00\",\n  \"location\": \"Osu Oxford Street\"\n}" },
+            "url": "{{baseUrl}}/api/itinerary/{{itineraryId}}"
+          }
+        },
+        {
+          "name": "Delete Single Activity",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/itinerary/{{itineraryId}}" }
+        },
+        {
+          "name": "Clear All Itinerary Items",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/itinerary" }
+        }
+      ]
+    },
+    {
+      "name": "08. Favourites (Auth Required)",
+      "item": [
+        {
+          "name": "Save Listing to Favourites",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"kind\": \"event\",\n  \"itemId\": \"e1\"\n}" },
+            "url": "{{baseUrl}}/api/favourites"
+          }
+        },
+        {
+          "name": "List Saved Items",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/favourites" }
+        },
+        {
+          "name": "Remove Saved Item",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/favourites/event/e1" }
+        }
+      ]
+    },
+    {
+      "name": "09. Support & Notifications (Auth Required)",
+      "item": [
+        {
+          "name": "Open Support Case",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"Payment or receipt\",\n  \"subject\": \"Receipt confirmation check\",\n  \"message\": \"Testing support case creation from Postman.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/support"
+          }
+        },
+        {
+          "name": "List My Support Cases",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/support" }
+        },
+        {
+          "name": "List My Notifications",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/notifications" }
+        },
+        {
+          "name": "Mark All Notifications Read",
+          "request": { "method": "PATCH", "url": "{{baseUrl}}/api/notifications/read-all" }
+        }
+      ]
+    }
+  ]
+}
