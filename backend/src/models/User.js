@@ -10,15 +10,16 @@ const userSchema = new mongoose.Schema(
     },
     email: {
       type: String,
-      required: [true, 'Email is required'],
       unique: true,
+      sparse: true,
       lowercase: true,
       trim: true,
     },
     phone: {
       type: String,
+      unique: true,
+      sparse: true,
       trim: true,
-      default: '',
     },
     passwordHash: {
       type: String,
@@ -55,5 +56,13 @@ const userSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+userSchema.pre('validate', function () {
+  if (!this.email) this.email = undefined;
+  if (!this.phone) this.phone = undefined;
+  if (!this.email && !this.phone) {
+    this.invalidate('email', 'An email address or phone number is required.');
+  }
+});
 
 export const User = mongoose.model('User', userSchema);

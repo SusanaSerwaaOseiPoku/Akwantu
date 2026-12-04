@@ -19,6 +19,26 @@ export function isDbConfigured() {
   );
 }
 
+async function ensureSparseUserIndexes(conn) {
+  try {
+    const col = conn.connection.collection('users');
+    const indexes = await col.indexes().catch(() => []);
+    const emailIdx = indexes.find((i) => i.name === 'email_1');
+    const phoneIdx = indexes.find((i) => i.name === 'phone_1');
+    if ((emailIdx && !emailIdx.sparse) || !phoneIdx || !phoneIdx.sparse) {
+      await col.updateMany({ phone: '' }, { $unset: { phone: 1 } });
+      await col.updateMany({ email: '' }, { $unset: { email: 1 } });
+      if (emailIdx && !emailIdx.sparse) await col.dropIndex('email_1').catch(() => {});
+      if (phoneIdx && !phoneIdx.sparse) await col.dropIndex('phone_1').catch(() => {});
+      await col.createIndex({ email: 1 }, { unique: true, sparse: true });
+      await col.createIndex({ phone: 1 }, { unique: true, sparse: true });
+      console.log('Migrated users email/phone indexes to unique sparse.');
+    }
+  } catch (err) {
+    console.warn('[AKWANTU index check]', err.message);
+  }
+}
+
 export async function connectDB() {
   if (mongoose.connection.readyState === 1) {
     return mongoose;
@@ -48,10 +68,11 @@ export async function connectDB() {
         serverSelectionTimeoutMS: 10000,
         maxPoolSize: 10,
       })
-      .then((conn) => {
+      .then(async (conn) => {
         console.log(
           `MongoDB connected: host=${conn.connection.host}, db=${conn.connection.name}`
         );
+        await ensureSparseUserIndexes(conn);
         return conn;
       })
       .catch((err) => {

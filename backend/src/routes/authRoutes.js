@@ -7,6 +7,7 @@ import {
   googleAuth,
   getMe,
   updateMe,
+  setPassword,
 } from '../controllers/authController.js';
 import { requireAuth } from '../middleware/auth.js';
 
@@ -19,5 +20,6 @@ router.post('/login', login);
 router.post('/google', googleAuth);
 router.get('/me', requireAuth, getMe);
 router.patch('/me', requireAuth, updateMe);
+router.post('/password', requireAuth, setPassword);
 
 export default router;
