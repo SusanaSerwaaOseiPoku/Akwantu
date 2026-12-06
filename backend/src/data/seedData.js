@@ -54,7 +54,7 @@ export const seedEvents = [
     date: '2026-12-20',
     time: '17:30',
     category: 'Food & lifestyle',
-    imageUrl: photo('photo-1555939594-58d7cb561ad1'),
+    imageUrl: '/images/osu-night-market.jpg',
     ticketUrl: '',
     description:
       'A street-food and craft showcase celebrating Ghanaian cuisine and evening culture in Osu.',
