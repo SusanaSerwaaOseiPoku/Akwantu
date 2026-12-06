@@ -9,7 +9,7 @@ export const seedEvents = [
     date: '2026-12-19',
     time: '18:00',
     category: 'Music & culture',
-    imageUrl: photo('photo-1492684223066-81342ee5ff30'),
+    imageUrl: '/images/accra-after-hours.jpg',
     ticketUrl: '',
     description:
       'An evening of music, art and connection in the heart of Accra. Explore the event, then plan your stay and ride around it.',
