@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import { env } from './env.js';
+import { seedEvents } from '../data/seedData.js';
 
 const READY_STATES = {
   0: 'disconnected',
@@ -39,6 +40,27 @@ async function ensureSparseUserIndexes(conn) {
   }
 }
 
+async function ensureSeedEvents(conn) {
+  if (env.nodeEnv === 'test') return;
+  try {
+    const col = conn.connection.collection('events');
+    const now = new Date();
+    const ops = seedEvents.map((ev) => ({
+      updateOne: {
+        filter: { slug: ev.slug },
+        update: { $setOnInsert: { ...ev, createdAt: now, updatedAt: now } },
+        upsert: true,
+      },
+    }));
+    const res = await col.bulkWrite(ops);
+    if (res.upsertedCount > 0) {
+      console.log(`Seeded ${res.upsertedCount} new Accra events.`);
+    }
+  } catch (err) {
+    console.warn('[AKWANTU event seed check]', err.message);
+  }
+}
+
 export async function connectDB() {
   if (mongoose.connection.readyState === 1) {
     return mongoose;
@@ -73,6 +95,7 @@ export async function connectDB() {
           `MongoDB connected: host=${conn.connection.host}, db=${conn.connection.name}`
         );
         await ensureSparseUserIndexes(conn);
+        await ensureSeedEvents(conn);
         return conn;
       })
       .catch((err) => {
