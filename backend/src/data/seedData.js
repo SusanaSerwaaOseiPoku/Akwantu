@@ -153,7 +153,7 @@ export const seedStays = [
     distanceKm: 2.1,
     pricePerNight: 620,
     currency: 'GHS',
-    imageUrl: photo('photo-1566665797739-1674de7a421a'),
+    imageUrl: '/images/osu-hideaway.jpg',
     features: ['1 bedroom', '2 guests', 'Wi-Fi', 'Breakfast'],
     description:
       'A welcoming bed and breakfast with calm rooms and a central neighbourhood setting. Settle in, unpack and make the city your own.',
