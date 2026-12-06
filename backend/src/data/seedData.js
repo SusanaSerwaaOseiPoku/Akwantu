@@ -134,7 +134,7 @@ export const seedStays = [
     distanceKm: 3.6,
     pricePerNight: 1150,
     currency: 'GHS',
-    imageUrl: photo('photo-1611892440504-42a792e24d32'),
+    imageUrl: '/images/the-garden-house.jpg',
     features: ['1 bedroom', '2 guests', 'Wi-Fi', 'Breakfast', 'Air conditioning'],
     description:
       'Warm interiors, a leafy setting and an easy arrival. A small hotel stay designed around unhurried mornings and convenient city connections.',
