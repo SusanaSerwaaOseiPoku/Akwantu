@@ -10,12 +10,12 @@ let events=[{id:'e3',kind:'event',name:'Lasmid Live in Concert',area:'The Palms 
 const carArt=(type,color)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 280"><ellipse cx="310" cy="236" rx="246" ry="16" fill="#cdd8ca"/><path d="M65 180 82 126 167 111 221 57 402 57 464 117 539 136 561 196 535 219H84L59 205Z" fill="${color}"/><path d="m183 114 48-44h74v45Zm135-44h76l47 46H318Z" fill="#c3d5cf"/><path d="M65 177h488M309 121v73m-109-68v60m257-60 13 66" stroke="#ffffff55" stroke-width="3"/><rect x="325" y="132" width="31" height="7" rx="3" fill="#e1e7df"/><circle cx="159" cy="211" r="43" fill="#24362f"/><circle cx="159" cy="211" r="24" fill="#a9b4ae"/><circle cx="468" cy="211" r="43" fill="#24362f"/><circle cx="468" cy="211" r="24" fill="#a9b4ae"/><path d="M64 167h42v19H61m461-35h26l8 22h-34" fill="#f4e5b7"/><text x="310" y="28" font-family="Arial" font-size="13" text-anchor="middle" letter-spacing="4" fill="#6c7e70">${type.toUpperCase()}</text></svg>`);
 const fallbackCarPhoto='/images/transport/corolla.jpg';
 const transportCategories=[
-  {id:'Mini / Compact',title:'Mini / Compact Cars',desc:'Small, fuel-efficient vehicles suitable for solo travellers and couples.',img:'/images/transport/yaris.jpg'},
-  {id:'Economy',title:'Economy Cars',desc:'Affordable and practical vehicles for everyday transportation around the city.',img:'/images/transport/corolla.jpg'},
-  {id:'Luxury',title:'Luxury Cars',desc:'Premium vehicles for executive travel, business visitors and special occasions.',img:'/images/transport/lexus.jpg'},
-  {id:'SUV',title:'SUVs',desc:'Spacious and comfortable vehicles suitable for families, luggage and longer journeys.',img:'/images/transport/prado.jpg'},
-  {id:'Van',title:'Vans',desc:'Ideal for airport transfers, families and groups travelling together.',img:'/images/transport/staria.jpg'},
-  {id:'Mini Bus',title:'Mini Buses',desc:'Suitable for larger groups, conferences, tours and organised events.',img:'/images/rides-accra.jpg'}
+  {id:'Mini / Compact',title:'Mini / Compact Cars',desc:'Solo & couples · 2–4 seats',img:'/images/transport/yaris.jpg'},
+  {id:'Economy',title:'Economy Cars',desc:'Everyday city rides · 4–5 seats',img:'/images/transport/corolla.jpg'},
+  {id:'Luxury',title:'Luxury Cars',desc:'Executive & VIP · 4 seats',img:'/images/transport/lexus.jpg'},
+  {id:'SUV',title:'SUVs',desc:'Families & road trips · 5–7 seats',img:'/images/transport/prado.jpg'},
+  {id:'Van',title:'Vans',desc:'Airport & groups · 7–14 seats',img:'/images/transport/staria.jpg'},
+  {id:'Mini Bus',title:'Mini Buses',desc:'Tours & events · 20–30 seats',img:'/images/rides-accra.jpg'}
 ];
 const travelPurposes=[
   {id:'Airport Transfers',title:'Airport Transfers',desc:'Convenient transportation from the airport to your accommodation or destination.',img:'/images/transport/mercedes.jpg'},
