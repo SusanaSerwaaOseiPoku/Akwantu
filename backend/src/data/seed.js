@@ -1,6 +1,11 @@
 import { connectDB, disconnectDB } from '../config/db.js';
-import { Event, Stay, Vehicle } from '../models/index.js';
-import { seedEvents, seedStays, seedVehicles } from './seedData.js';
+import { Event, Stay, Vehicle, TransportProvider } from '../models/index.js';
+import {
+  seedEvents,
+  seedStays,
+  seedVehicles,
+  seedTransportProviders,
+} from './seedData.js';
 
 async function upsertBySlug(Model, items) {
   const ops = items.map((item) => ({
@@ -20,11 +25,16 @@ async function runSeed() {
     const eventsRes = await upsertBySlug(Event, seedEvents);
     const staysRes = await upsertBySlug(Stay, seedStays);
     const vehiclesRes = await upsertBySlug(Vehicle, seedVehicles);
+    const providersRes = await upsertBySlug(
+      TransportProvider,
+      seedTransportProviders
+    );
 
     console.log('Seed complete:', {
       events: eventsRes,
       stays: staysRes,
       vehicles: vehiclesRes,
+      transportProviders: providersRes,
     });
   } finally {
     await disconnectDB();

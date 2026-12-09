@@ -1,6 +1,10 @@
 import mongoose from 'mongoose';
 import { env } from './env.js';
-import { seedEvents } from '../data/seedData.js';
+import {
+  seedEvents,
+  seedVehicles,
+  seedTransportProviders,
+} from '../data/seedData.js';
 
 const READY_STATES = {
   0: 'disconnected',
@@ -61,6 +65,40 @@ async function ensureSeedEvents(conn) {
   }
 }
 
+async function ensureSeedTransport(conn) {
+  if (env.nodeEnv === 'test') return;
+  try {
+    const now = new Date();
+    const pCol = conn.connection.collection('transportproviders');
+    const pOps = seedTransportProviders.map((p) => ({
+      updateOne: {
+        filter: { slug: p.slug },
+        update: { $setOnInsert: { ...p, createdAt: now, updatedAt: now } },
+        upsert: true,
+      },
+    }));
+    const pRes = await pCol.bulkWrite(pOps);
+
+    const vCol = conn.connection.collection('vehicles');
+    const vOps = seedVehicles.map((v) => ({
+      updateOne: {
+        filter: { slug: v.slug },
+        update: { $setOnInsert: { ...v, createdAt: now, updatedAt: now } },
+        upsert: true,
+      },
+    }));
+    const vRes = await vCol.bulkWrite(vOps);
+
+    if (pRes.upsertedCount > 0 || vRes.upsertedCount > 0) {
+      console.log(
+        `Seeded ${pRes.upsertedCount} transport providers and ${vRes.upsertedCount} vehicles.`
+      );
+    }
+  } catch (err) {
+    console.warn('[AKWANTU transport seed check]', err.message);
+  }
+}
+
 export async function connectDB() {
   if (mongoose.connection.readyState === 1) {
     return mongoose;
@@ -96,6 +134,7 @@ export async function connectDB() {
         );
         await ensureSparseUserIndexes(conn);
         await ensureSeedEvents(conn);
+        await ensureSeedTransport(conn);
         return conn;
       })
       .catch((err) => {

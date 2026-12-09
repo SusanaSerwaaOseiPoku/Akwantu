@@ -10,6 +10,7 @@ import authRoutes from './routes/authRoutes.js';
 import eventRoutes from './routes/eventRoutes.js';
 import stayRoutes from './routes/stayRoutes.js';
 import vehicleRoutes from './routes/vehicleRoutes.js';
+import providerRoutes from './routes/providerRoutes.js';
 import bookingRoutes from './routes/bookingRoutes.js';
 import itineraryRoutes from './routes/itineraryRoutes.js';
 import favouriteRoutes from './routes/favouriteRoutes.js';
@@ -82,6 +83,7 @@ export function createApp() {
   app.use('/api/events', eventRoutes);
   app.use('/api/stays', stayRoutes);
   app.use('/api/vehicles', vehicleRoutes);
+  app.use('/api/transport-providers', providerRoutes);
   app.use('/api/bookings', bookingRoutes);
   app.use('/api/itinerary', itineraryRoutes);
   app.use('/api/favourites', favouriteRoutes);

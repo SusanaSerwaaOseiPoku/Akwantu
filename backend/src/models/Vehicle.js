@@ -17,7 +17,39 @@ const vehicleSchema = new mongoose.Schema(
     category: {
       type: String,
       required: true,
-      enum: ['Private car', 'Sedan', 'Van', 'Minibus', '4x4', 'Party bus'],
+      enum: [
+        'Private car',
+        'Sedan',
+        'Van',
+        'Minibus',
+        '4x4',
+        'Party bus',
+        'Mini / Compact',
+        'Economy',
+        'Luxury',
+        'SUV',
+        'Mini Bus',
+      ],
+    },
+    marketplaceCategory: {
+      type: String,
+      enum: ['Mini / Compact', 'Economy', 'Luxury', 'SUV', 'Van', 'Mini Bus', ''],
+      default: '',
+    },
+    purposes: {
+      type: [String],
+      enum: ['Airport Transfers', 'Group Travel', 'City Rides', 'Intercity Travel'],
+      default: [],
+    },
+    providerSlug: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    providerId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'TransportProvider',
+      default: null,
     },
     area: {
       type: String,
@@ -67,6 +99,46 @@ const vehicleSchema = new mongoose.Schema(
       type: String,
       default: '',
       trim: true,
+    },
+    images: {
+      type: [String],
+      default: [],
+    },
+    passengerLabel: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    luggageCapacity: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    transmission: {
+      type: String,
+      default: 'Automatic',
+      trim: true,
+    },
+    airConditioning: {
+      type: Boolean,
+      default: true,
+    },
+    chauffeurAvailable: {
+      type: Boolean,
+      default: true,
+    },
+    estimatedPrice: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    serviceCoverage: {
+      type: [String],
+      default: ['Accra'],
+    },
+    isPlaceholder: {
+      type: Boolean,
+      default: false,
     },
     services: {
       type: [String],

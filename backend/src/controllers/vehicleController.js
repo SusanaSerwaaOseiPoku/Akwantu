@@ -1,24 +1,37 @@
 import { Vehicle } from '../models/Vehicle.js';
 import { HttpError } from '../utils/errors.js';
-import { findByIdOrSlug, pickFields } from '../utils/query.js';
+import { escapeRegex, findByIdOrSlug, pickFields } from '../utils/query.js';
 
 const VEHICLE_FIELDS = [
   'slug',
   'name',
   'category',
+  'marketplaceCategory',
+  'purposes',
+  'providerSlug',
+  'providerId',
   'area',
   'providerName',
   'capacity',
+  'passengerLabel',
+  'luggageCapacity',
+  'transmission',
+  'airConditioning',
+  'chauffeurAvailable',
   'price',
+  'estimatedPrice',
   'pricingModel',
   'currency',
   'model',
   'colour',
   'registration',
   'imageUrl',
+  'images',
   'services',
+  'serviceCoverage',
   'description',
   'isVerifiedPartner',
+  'isPlaceholder',
   'isDemo',
   'available',
 ];
@@ -29,6 +42,11 @@ export async function listVehicles(req, res) {
     passengers,
     service,
     category,
+    marketplaceCategory,
+    purpose,
+    providerSlug,
+    location,
+    maxPrice,
     verifiedOnly,
     includeUnavailable,
     sort,
@@ -48,6 +66,27 @@ export async function listVehicles(req, res) {
 
   if (category && category !== 'all') {
     filter.category = String(category).trim();
+  }
+
+  if (marketplaceCategory && marketplaceCategory !== 'all') {
+    filter.marketplaceCategory = String(marketplaceCategory).trim();
+  }
+
+  if (purpose && purpose !== 'all') {
+    filter.purposes = String(purpose).trim();
+  }
+
+  if (providerSlug && providerSlug !== 'all') {
+    filter.providerSlug = String(providerSlug).trim();
+  }
+
+  if (location && String(location).trim()) {
+    const rx = new RegExp(escapeRegex(String(location).trim()), 'i');
+    filter.$or = [{ area: rx }, { serviceCoverage: rx }, { name: rx }];
+  }
+
+  if (maxPrice !== undefined && Number(maxPrice) > 0) {
+    filter.price = { $lte: Number(maxPrice) };
   }
 
   if (verifiedOnly === 'true') {
