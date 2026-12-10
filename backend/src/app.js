@@ -20,6 +20,7 @@ import { notFoundHandler, errorHandler } from './middleware/errorHandler.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const frontendDistDir = path.resolve(__dirname, '../../source/dist');
+const faviconPath = path.resolve(__dirname, '../public/favicon.svg');
 
 export function createApp() {
   const app = express();
@@ -89,6 +90,10 @@ export function createApp() {
   app.use('/api/favourites', favouriteRoutes);
   app.use('/api/support', supportRoutes);
   app.use('/api/notifications', notificationRoutes);
+
+  app.get(['/favicon.svg', '/favicon.ico'], (_req, res) => {
+    res.type('image/svg+xml').sendFile(faviconPath);
+  });
 
   // Serve AKWANTU frontend on http://localhost:4000 so Google OAuth has a valid HTTP origin
   app.use(express.static(frontendDistDir));
